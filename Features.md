@@ -31,7 +31,7 @@ List of all supported features in cpackget
     * Remove **CMSIS_PACK_ROOT/.Download/Vendor.Packname.x.y.z.pack**
     * Remove **CMSIS_PACK_ROOT/.Download/Vendor.Packname.x.y.z.pdsc**
     * If `x.y.z` is omitted then
-        * Remove all Packs and PDSC files that match `"Vendor.Pack.*"`
+        * Remove all Packs and PDSC files that match `"Vendor.Packname.*"`
   * If the pack is not _public_ (Vendor.Packname.pdsc is not present in **CMSIS_PACK_ROOT/.Web/**) then
     * Remove the PDSC Vendor.Packname.pdsc file from **CMSIS_PACK_ROOT/.Local/**
 ## Adding PDSC
