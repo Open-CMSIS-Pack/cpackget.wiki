@@ -2,51 +2,50 @@ List of all supported features in cpackget
 
 ## Adding packs
 * Commands
-  * `cpackget pack add /path/to/Vendor.Pack.x.y.z[.pack|.zip]`
-  * `cpackget pack add http://vend.com/Vendor.Pack.x.y.z[.pack|.zip]`
+  * `cpackget pack add /path/to/Vendor.Packname.x.y.z[.pack|.zip]`
+  * `cpackget pack add https://vend.com/Vendor.Packname.x.y.z[.pack|.zip]`
 * Actions
-  * Extract all pack files to **CMSIS_PACK_ROOT/Vendor/Pack/x.y.z/**
+  * If the pack is specified as download link, download the file
   * Save a copy of the pack in **CMSIS_PACK_ROOT/.Download/**
   * Save a _versioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Download/**
-  * If it's not public (pack is not in **CMSIS_PACK_ROOT/.Web/index.pidx**) then
+  * Extract all pack files to **CMSIS_PACK_ROOT/Vendor/Packname/x.y.z/**
+  * If the pack is not _public_ (_public_ = pack's pdsc file is not present in **CMSIS_PACK_ROOT/.Web/** directory) then
     * Save an _unversioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Local/**
 * Rules
-  * Adding an existing `Vendor.Pack.x.y.z[.pack|.zip]` should
-    * Raise an error
-  * Adding newer `Vendor.Pack.x.y.z[.pack|.zip]` should
+  * Adding an existing `Vendor.Packname.x.y.z[.pack|.zip]` should
+    * Return an error code (-1) and an output message 'Vendor.Packname.x.y.z is already installed'
+  * Adding a newer version of a pack that is not _public_, `Vendor.Packname.x.y.z[.pack|.zip]` should
     * Do all "`cpackget pack add ...`" actions
       * _Note_: as a consequence, the _unversioned_ PDSC file in **CMSIS_PACK_ROOT/.Local/** will be overwritten by the new one
 ## Removing packs
 * Commands
-  * `cpackget pack rm [--purge] Vendor.Pack[.x.y.z]`
+  * `cpackget pack rm [--purge] Vendor.Packname[.x.y.z]`
 * Actions
-  * Remove all files from **CMSIS_PACK_ROOT/Vendor/Pack/x.y.z/**
+  * Remove the directory and all contained files from **CMSIS_PACK_ROOT/Vendor/Packname/x.y.z/**
   * If `x.y.z` is omitted then
-    * Remove **Pack/** folder
-  * If **CMSIS_PACK_ROOT/Vendor/Pack/** is empty
-    * Remove **Pack/** folder
-  * If **CMSIS_PACK_ROOT/Vendor/** is empty
-    * Remove **Vendor/** folder
-  * If `--purge` is enabled:
-    * Remove the copy of the pack from **CMSIS_PACK_ROOT/.Download/**
-    * Remove the versioned PDSC file from **CMSIS_PACK_ROOT/.Download/**
-      * If `x.y.z` is omitted then
-        * Remove all PDSC files that match `"Vendor.Pack.*"`
-  * If it's not public (pack not in **CMSIS_PACK_ROOT/.Web/index.pidx**) then
-    * Remove the unversioned copy of the PDSC file from **CMSIS_PACK_ROOT/.Local/**
+    * Remove **CMSIS_PACK_ROOT/Vendor/Packname/** folder
+  * After removing packs remove empty directories
+    * If **CMSIS_PACK_ROOT/Vendor/Packname/** is empty, remove **CMSIS_PACK_ROOT/Vendor/Packname/** folder
+    * If **CMSIS_PACK_ROOT/Vendor/** is empty, remove **CMSIS_PACK_ROOT/Vendor/** folder
+  * If `--purge` is specified:
+    * Remove **CMSIS_PACK_ROOT/.Download/Vendor.Packname.x.y.z.pack**
+    * Remove **CMSIS_PACK_ROOT/.Download/Vendor.Packname.x.y.z.pdsc**
+    * If `x.y.z` is omitted then
+        * Remove all Packs and PDSC files that match `"Vendor.Pack.*"`
+  * If the pack is not _public_ (Vendor.Packname.pdsc is not present in **CMSIS_PACK_ROOT/.Web/**) then
+    * Remove the PDSC Vendor.Packname.pdsc file from **CMSIS_PACK_ROOT/.Local/**
 ## Adding PDSC
 * Commands
-  * `cpackget pdsc add /path/to/Vendor.Pack.x.y.z.pdsc`
+  * `cpackget pdsc add /path/to/Vendor.Packname.x.y.z.pdsc`
 * Actions
   * Add PDSC entry to **CMSIS_PACK_ROOT/.Local/local_repository.pidx**
     * The URL attribute should be the absolute path of the PDSC file containing file protocol in it ("file://")
 * Rules:
-  * Raise an error if trying to install same exact PDSC (same path and same PDSC file)
+  * Return error code (-1) and an error if the same PDSC file Vendor.Packname.pdsc with the same latest version should be added.
 ## Remove PDSC
 * Commands
-  * `cpackget pdsc rm /path/to/Vendor.Pack.x.y.z.pdsc`
+  * `cpackget pdsc rm /path/to/Vendor.Packname.pdsc`
 * Actions
-  * Remove the PDSC entry from **CMSIS_PACK_ROOT/.Local/local_repository.pidx**
+  * Remove the corresponding PDSC entry from **CMSIS_PACK_ROOT/.Local/local_repository.pidx** file
 ## Assumptions
-
-There will be other tools working on **CMSIS_PACK_ROOT** folder, specially synchronizing **CMSIS_PACK_ROOT/.Web/index.pidx** and making sure that all PDSC files in it are present under **CMSIS_PACK_ROOT/.Web/**
+The update of the public package index file **CMSIS_PACK_ROOT/.Web/index.pidx** as well as all PDSC files contained in the **CMSIS_PACK_ROOT/.Web/** directory is handled by another tool.
