@@ -36,16 +36,21 @@ List of all supported features in cpackget
     * Remove the PDSC Vendor.Packname.pdsc file from **CMSIS_PACK_ROOT/.Local/**
 ## Adding PDSC
 * Commands
-  * `cpackget pdsc add /path/to/Vendor.Packname.x.y.z.pdsc`
+  * `cpackget pdsc add /path/to/Vendor.Packname.pdsc`
 * Actions
   * Add PDSC entry to **CMSIS_PACK_ROOT/.Local/local_repository.pidx**
     * The URL attribute should be the absolute path of the PDSC file containing file protocol in it ("file://")
+    * The version should be extracted from the top `<release>` tag in the PDSC file
 * Rules:
-  * Return error code (-1) and an error if the same PDSC file Vendor.Packname.pdsc with the same latest version should be added.
+  * Adding an existing `Vendor.Packname.pdsc` that contains a version previously present in **CMSIS_PACK_ROOT/.Local/local_repository.pidx** should
+    * Return an error code (-1) and an output message 'Vendor.Packname.x.y.z is already installed'
 ## Remove PDSC
 * Commands
-  * `cpackget pdsc rm /path/to/Vendor.Packname.pdsc`
+  * `cpackget pdsc rm Vendor.Packname[.x.y.z]`
 * Actions
   * Remove the corresponding PDSC entry from **CMSIS_PACK_ROOT/.Local/local_repository.pidx** file
+* Rules
+  * If `x.y.z` is omitted then
+    * Remove all tags from that pack in **CMSIS_PACK_ROOT/.Local/local_repository.pidx**
 ## Assumptions
 The update of the public package index file **CMSIS_PACK_ROOT/.Web/index.pidx** as well as all PDSC files contained in the **CMSIS_PACK_ROOT/.Web/** directory is handled by another tool.
