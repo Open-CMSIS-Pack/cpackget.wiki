@@ -5,7 +5,7 @@ List of all supported features in cpackget
   * `cpackget pack add /path/to/Vendor.Packname.x.y.z[.pack|.zip]`
   * `cpackget pack add https://vend.com/Vendor.Packname.x.y.z[.pack|.zip]`
 * Actions
-  * If the pack is specified as download link, download the file
+  * If the pack is specified as download link, download the file if it is not present under **CMSIS_PACK_ROOT/.Download**
   * Save a copy of the pack in **CMSIS_PACK_ROOT/.Download/**
   * Save a _versioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Download/**
   * Extract all pack files to **CMSIS_PACK_ROOT/Vendor/Packname/x.y.z/**
@@ -13,6 +13,7 @@ List of all supported features in cpackget
     * Save an _unversioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Local/**
   * Touch **pack.idx**
 * Rules
+  * Downloading pack files should be smart enough to handle URL redirection
   * Adding an existing `Vendor.Packname.x.y.z[.pack|.zip]` should
     * Return an error code (-1) and an output message "`Vendor.Packname.x.y.z is already installed`"
   * Adding a newer version of a pack that is not _public_, `Vendor.Packname.x.y.z[.pack|.zip]` should
