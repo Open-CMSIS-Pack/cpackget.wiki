@@ -6,9 +6,13 @@ List of all supported features in cpackget
   * `cpackget pack add https://vend.com/Vendor.Packname.x.y.z[.pack|.zip]`
 * Actions
   * If the pack is specified as download link, download the file if it is not present under **CMSIS_PACK_ROOT/.Download**
-  * Save a copy of the pack in **CMSIS_PACK_ROOT/.Download/**
+  * Save a copy of the pack in **CMSIS_PACK_ROOT/.Download/** (for consistency rename .zip to .pack)
   * Save a _versioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Download/**
   * Extract all pack files to **CMSIS_PACK_ROOT/Vendor/Packname/x.y.z/**
+    * Note: if the pack file does not contain the file `./Vendor.Packname.pdsc` in the base folder of the archive:
+      * Check if only a single subdirectory exists and whether it contains the file `./Vendor.Packname.pdsc`. 
+        * If not: stop installation, clean-up and emit error message.
+        * Else: use this subdirectory as base directory to extract the content from ignoring other content from parent directory.
   * If the pack is not _public_ (_public_ = pack's pdsc file is not present in **CMSIS_PACK_ROOT/.Web/** directory) then
     * Save an _unversioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Local/**
   * Touch **pack.idx**
