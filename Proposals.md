@@ -1,4 +1,4 @@
-This page lists feature proposals for cpackget.
+This page lists feature proposals for cpackget. It's dedicated to bigger features that might require additional discussion/documentation, and not just bound to the Issues section.
 
 ## Signed Packs
 Introduces digital signatures and checksums, to provide an added layer of security by providing integrity and authenticity checks during pack fetching.
