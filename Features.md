@@ -2,8 +2,11 @@ List of all supported features in cpackget
 
 ## Adding packs
 * Commands
-  * `cpackget pack add /path/to/Vendor.Packname.x.y.z[.pack|.zip]`
-  * `cpackget pack add https://vend.com/Vendor.Packname.x.y.z[.pack|.zip]`
+  * `cpackget add /path/to/Vendor.Packname.x.y.z[.pack|.zip]`
+  * `cpackget add https://vendor.com/Vendor.Packname.x.y.z[.pack|.zip]`
+  * `cpackget add Vendor.Packname[.x.y.z]`
+  * `cpackget add Vendor::Packname[@x.y.z]`
+
 * Actions
   * If the pack is specified as download link, download the file if it is not present under **CMSIS_PACK_ROOT/.Download**
   * Save a copy of the pack in **CMSIS_PACK_ROOT/.Download/** (for consistency rename .zip to .pack)
@@ -25,7 +28,8 @@ List of all supported features in cpackget
       * _Note_: as a consequence, the _unversioned_ PDSC file in **CMSIS_PACK_ROOT/.Local/** will be overwritten by the new one
 ## Removing packs
 * Commands
-  * `cpackget pack rm [--purge] Vendor.Packname[.x.y.z]`
+  * `cpackget rm [--purge] Vendor.Packname[.x.y.z]`
+  * `cpackget rm [--purge] Vendor::Packname[@x.y.z]`
 * Actions
   * If there are packs installed under **CMSIS_PACK_ROOT/Vendor/Packname/[x.y.z/]** then
     * Remove the directory and all contained files from **CMSIS_PACK_ROOT/Vendor/Packname/x.y.z/**
@@ -54,7 +58,7 @@ List of all supported features in cpackget
     * Return an error code (-1) and an output message "`Vendor.Packname[.x.y.z] is not purgeable`"
 ## Adding PDSC
 * Commands
-  * `cpackget pdsc add /path/to/Vendor.Packname.pdsc`
+  * `cpackget add /path/to/Vendor.Packname.pdsc`
 * Actions
   * Add PDSC entry to **CMSIS_PACK_ROOT/.Local/local_repository.pidx**
     * The URL attribute should be the absolute path of the PDSC file containing file protocol in it ("file://")
@@ -65,7 +69,7 @@ List of all supported features in cpackget
     * Return an error code (-1) and an output message "`Vendor.Packname.x.y.z is already installed`"
 ## Remove PDSC
 * Commands
-  * `cpackget pdsc rm Vendor.Packname[.x.y.z]`
+  * `cpackget rm Vendor.Packname[.x.y.z]`
 * Actions
   * Remove the corresponding PDSC entry from **CMSIS_PACK_ROOT/.Local/local_repository.pidx** file
   * If `x.y.z` is omitted then
@@ -74,5 +78,12 @@ List of all supported features in cpackget
 * Rules
   * If `Vendor.Packname[.x.y.z]` is **NOT** installed then
     * Return an error code (-1) and an output message "`Vendor.Packname[.x.y.z] is not installed`"
-## Assumptions
-The update of the public package index file **CMSIS_PACK_ROOT/.Web/index.pidx** as well as all PDSC files contained in the **CMSIS_PACK_ROOT/.Web/** directory is handled by another tool.
+## Update of the public package index file
+* Commands
+  * `cpackget update-index`
+* Actions
+  * Read `<url>` from **CMSIS_PACK_ROOT/.Web/index.pidx** and download latest index.pidx file from that location
+  * Also update all pdsc files present in the .Web directory
+  * Remove all pdsc files that are not (no longer) present in the index.pidx file.
+* Rules
+  * If **CMSIS_PACK_ROOT/.Web/index.pidx** does not exists exit with an error suggesting to run `cpackget init ...`
