@@ -16,7 +16,7 @@ List of all supported features in cpackget
       * Check if only a single subdirectory exists and whether it contains the file `./Vendor.Packname.pdsc`. 
         * If not: stop installation, clean-up and emit error message.
         * Else: use this subdirectory as base directory to extract the content from ignoring other content from parent directory.
-  * If the pack is not _public_ (_public_ = pack's pdsc file is not present in **CMSIS_PACK_ROOT/.Web/** directory) then
+  * If the pack is not _public_ (_public_ = pack's pdsc file is present in **CMSIS_PACK_ROOT/.Web/** directory) then
     * Save an _unversioned_ copy of the PDSC file in **CMSIS_PACK_ROOT/.Local/**
   * Touch **pack.idx**
 * Rules
