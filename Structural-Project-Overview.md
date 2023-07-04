@@ -2,7 +2,9 @@
 ## Init Project, Command Line
 ```mermaid
 flowchart LR
-    A[main] --> I[Init functions<br>Initialisation of sub command options<br>into corresponding structures]
+    A[main] --> I[Go Init functions]
+    I --> I1[Initialisation of sub command options<br>into corresponding structures]
+    I --> I2[<br>Initialisation of modules]
     A --> B[Cobra<br>commands.NewCli]
     A --> C[Cobra<br>cmd.Execute]
 
