@@ -22,7 +22,11 @@ flowchart LR
 ```mermaid
 flowchart LR
     A[main] --> B[Cobra<br>commands.NewCli]
-    A[main] --> C[Cobra<br>cmd.Execute]
+    A --> C[Cobra<br>cmd.Execute]
+    C --> D[Cobra module<br>Execute]
+    D --> E[Before executing command<br>PersistentPreRunE: configureInstaller]
+    D --> F[Executes command: RunE: func]
+    F --> G[Lambda function inside module,<br>e.g. add command]
 
 
 ```
