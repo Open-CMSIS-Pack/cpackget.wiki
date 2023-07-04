@@ -1,3 +1,5 @@
+
+## Init Project, Command Line
 ```mermaid
 flowchart LR
     A[main] --> B[Cobra<br>commands.NewCli]
@@ -9,5 +11,15 @@ flowchart LR
     E --> F[Commands with own options:<br>PackCmd<br>PdscCmd<br>IndexCmd<br>InitCmd<br>AddCmd<br>RmCmd<br>ListCmd<br>UpdateIndexCmd<br>ChecksumCreateCmd<br>ChecksumVerifyCmd<br>	SignatureCreateCmd<br>SignatureVerifyCmd]
 
     D --> G[General commands/options:<br>version<br>quiet<br>verbose<br>pack-root<br>concurrent-downloads<br>timeout<br>]
+
+```
+
+
+## Execute Command Line
+```mermaid
+flowchart LR
+    A[main] --> B[Cobra<br>commands.NewCli]
+    A[main] --> C[Cobra<br>cmd.Execute]
+
 
 ```
