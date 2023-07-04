@@ -2,7 +2,11 @@ The whole cpackget is built around the cobra module command line parser. After s
 The cobra command setup can be found in the cmd/commands/ folder, e.g. add.go, init.go, rm.go.
 
 
-## Init Project, Command Line
+## Initialisation
+
+When the program starts, golang calls all the init functions, which prepare modules and cobra command structures.
+Then the cobra module is initialized with the gathered command structs.
+
 ```mermaid
 flowchart LR
     A[main] --> I[Go Init functions]
@@ -21,10 +25,14 @@ flowchart LR
 ```
 
 
-## Execute Command Line
+## Execute
+The commandline arguments are parsed through the cobra module, which then calls the corresponding (lambda) function as defined in the command init structs.
+From there all other functions and modules are called, which are required for the desired functionality.
+
 ```mermaid
 flowchart LR
-    A[main] --> B[Cobra<br>commands.NewCli]
+    A[main] --> I[Go Init functions]
+    A --> B[Cobra<br>commands.NewCli]
     A --> C[Cobra<br>cmd.Execute]
     C --> D[Cobra module<br>Execute]
     D --> E[Before executing command<br>PersistentPreRunE: configureInstaller]
