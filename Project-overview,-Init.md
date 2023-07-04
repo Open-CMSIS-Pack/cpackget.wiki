@@ -1,3 +1,4 @@
+```mermaid
 flowchart LR
     A[main] --> B[Cobra<br>commands.NewCli]
     A[main] --> C[Cobra<br>cmd.Execute]
@@ -9,3 +10,4 @@ flowchart LR
 
     D --> G[General commands/options:<br>version<br>quiet<br>verbose<br>pack-root<br>concurrent-downloads<br>timeout<br>]
 
+```
