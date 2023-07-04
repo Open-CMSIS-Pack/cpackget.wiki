@@ -1,1 +1,11 @@
-foo bar
+flowchart LR
+    A[main] --> B[Cobra<br>commands.NewCli]
+    A[main] --> C[Cobra<br>cmd.Execute]
+
+    B --> D[Set up<br>general commands/options]
+    B --> E[Set up<br>sub commands]
+
+    E --> F[Commands with own options:<br>PackCmd<br>PdscCmd<br>IndexCmd<br>InitCmd<br>AddCmd<br>RmCmd<br>ListCmd<br>UpdateIndexCmd<br>ChecksumCreateCmd<br>ChecksumVerifyCmd<br>	SignatureCreateCmd<br>SignatureVerifyCmd]
+
+    D --> G[General commands/options:<br>version<br>quiet<br>verbose<br>pack-root<br>concurrent-downloads<br>timeout<br>]
+
