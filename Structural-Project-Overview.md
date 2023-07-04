@@ -28,5 +28,4 @@ flowchart LR
     D --> F[Executes command: RunE: func]
     F --> G[Lambda function inside module,<br>e.g. add command]
 
-
 ```
