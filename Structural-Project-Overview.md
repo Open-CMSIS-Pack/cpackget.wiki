@@ -3,8 +3,8 @@
 ```mermaid
 flowchart LR
     A[main] --> I[Go Init functions]
-    I --> I1[Initialisation of sub command options<br>into corresponding structures]
-    I --> I2[<br>Initialisation of modules]
+    I --> I1[Sub command options<br>into corresponding structures<br>for cobra.Command]
+    I --> I2[Modules]
     A --> B[Cobra<br>commands.NewCli]
     A --> C[Cobra<br>cmd.Execute]
 
