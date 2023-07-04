@@ -1,3 +1,6 @@
+The whole cpackget is built around the cobra module command line parser. After setup, cobra module knows the functions to call after a command has been parsed.
+The cobra command setup can be found in the cmd/commands/ folder, e.g. add.go, init.go, rm.go.
+
 
 ## Init Project, Command Line
 ```mermaid
